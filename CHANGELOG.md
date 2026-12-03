@@ -8,6 +8,29 @@
 
 ---
 
+## [1.0.15] — 2026-12-03
+
+### 升级（内嵌 eltdx 3.3.5 → 3.3.7）
+
+- **内嵌 wheel 从 eltdx 3.3.5 升级到 3.3.7**（`assets/eltdx-3.3.7.wheel.b64.txt`，取自 PyPI 官方文件，
+  sha256 与上游 GitHub Release `SHA256SUMS` 一致：`0f3f2f5e…bb08c0`）。
+
+  带来的上游修复：
+
+  - GBK 定长字段在首个 NUL 处停止解码（影响财务 F10 类字段乱码）
+  - recent selector 兼容性修复 + 最近分钟线 selector 按 yyyymmdd 二补数编码（影响"最近 N 日"查询正确性）
+  - market_stat 计数不再被错误缩放
+
+- `bootstrap.py`：`EMBEDDED_TARGET`/`EMBEDDED_WHEEL`/`REMOTE_WHEELS` 全部同步到 3.3.7
+  （四个远端平台的 size/sha256/PyPI URL 均已更新）。
+- `tools/make_assets.py`：目标文件名、SIZE、ELTDX_SHA256、URL 同步到 3.3.7。
+- `plugin.yaml`：版本 1.0.15，install_hint 文案同步。
+
+### 验证
+
+- base64 解码后逐字节等于官方 wheel；解压后 `import eltdx` 报 `3.3.7`，
+  dist-info 为 `eltdx-3.3.7.dist-info`。
+
 ## [1.0.14] — 2026-11-24
 
 ### 修复（影响 depth5 数据完整性）

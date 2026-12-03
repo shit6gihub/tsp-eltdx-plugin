@@ -1,6 +1,6 @@
 name: tsp_eltdx
 display_name: eltdx 原生行情 (通达信 7709)
-version: 1.0.14
+version: 1.0.15
 plugin_api_version: 1
 runtime: python
 entry: provider:EltdxProvider
@@ -23,7 +23,7 @@ homepage: https://github.com/eltdx/eltdx
 homepage_label: eltdx 上游仓库
 billing: none
 billing_note: 数据来自通达信公开行情服务器, 无需账号或付费; 请遵守数据提供方条款并控制请求频率。
-install_hint: 安装后到「数据源」页把需要的能力切到 eltdx 原生; 首次调用会解码内嵌 wheel 并解压约 6.2 MB 到 data/plugins/_vendor/eltdx-3.3.5, 耗时约 0.1~1 秒; 之后直接命中 .ready 标记, 不再解压。
+install_hint: 安装后到「数据源」页把需要的能力切到 eltdx 原生; 首次调用会解码内嵌 wheel 并解压约 6.5 MB 到 data/plugins/_vendor/eltdx-3.3.7, 耗时约 0.1~1 秒; 之后直接命中 .ready 标记, 不再解压。
 usage_notes:
   - volume 单位为「手」, amount 单位为「元」; 日K 为不复权原始价。
   - 分钟时间戳是北京墙钟 naive (不带时区), 与面板分钟线口径一致。

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""重新生成 assets/eltdx-3.3.5.wheel.b64.txt（插件自举用的内嵌 wheel）。
+"""重新生成 assets/eltdx-3.3.7.wheel.b64.txt（插件自举用的内嵌 wheel）。
 
 为什么这个文件不进仓库（而是用脚本生成）：
   TSP 的插件包格式只放行 .py/.yaml/.json/.txt/.md/.csv，不接受原生库或 wheel，
@@ -13,7 +13,7 @@
 
 校验：
     下载后按 ELTDX_SHA256 校验，不符即报错退出，不会写入半成品。
-    生成的 base64 与 v1.0.10 仓库外的原文件逐字节一致（200 字符/行）。
+    生成的 base64 为 200 字符/行、行尾 \n、文件末也有 \n（与历史格式一致）。
 """
 from __future__ import annotations
 
@@ -23,16 +23,16 @@ import sys
 import urllib.request
 from pathlib import Path
 
-NAME = "eltdx-3.3.5-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
-SIZE = 2534935
-ELTDX_SHA256 = "108bdf709d981339627f36b444725b18aba447a28a872440304639fa2da97731"
+NAME = "eltdx-3.3.7-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+SIZE = 2715726
+ELTDX_SHA256 = "0f3f2f5e33833c4ba6313cacd4a962d968ab28a88d76ea6ab7a1bee04bbb08c0"
 URL = (
-    "https://files.pythonhosted.org/packages/a5/b7/"
-    "4f3c5969793f5e96011643e35ca3748ee2a92f4db4357badcea5cecb422d/"
+    "https://files.pythonhosted.org/packages/2d/93/"
+    "2bf6cc6d6a1c377ef3ca6334b2bcc13b582fd92189a838ad36e3c189de10/"
     + NAME
 )
 LINE = 200
-OUT = Path(__file__).resolve().parent.parent / "assets" / "eltdx-3.3.5.wheel.b64.txt"
+OUT = Path(__file__).resolve().parent.parent / "assets" / "eltdx-3.3.7.wheel.b64.txt"
 
 
 def load(argv: list[str]) -> bytes:

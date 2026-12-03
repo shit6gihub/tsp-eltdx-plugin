@@ -16,7 +16,7 @@ import eltdx。这样"只许上传源码"的约束下也能把带原生库的数
 * 解压目录放在 data 卷里 (data/plugins/.eltdx_native_lib/...), 因为镜像内 /app 只读,
   而 data 卷是唯一 rw 的持久目录; 名字以点开头, 保证 packages.discover() 不会把它
   当成插件目录 (packages.py 的 NAME 正则要求小写字母开头, 点开头的目录被跳过)。
-* 保留 wheel 里的 eltdx-3.3.5.dist-info, 否则 eltdx/__init__.py 里的
+* 保留 wheel 里的 eltdx-3.3.7.dist-info, 否则 eltdx/__init__.py 里的
   importlib.metadata.version('eltdx') 会 PackageNotFoundError 而把 __version__ 降级成
   '0+unknown'。
 * 进程间互斥用 fcntl.flock + .ready 标记(记录 size/sha256): 面板可能多 worker, 冷启动
@@ -42,14 +42,14 @@ import zipfile
 from pathlib import Path
 
 MARKER_NAME = ".ready"
-EMBEDDED_TARGET = "3.3.5"
+EMBEDDED_TARGET = "3.3.7"
 
 # 内嵌 wheel 的身份: 任何一个字节不符就拒绝解压(不做"尽力而为"的容错)。
 EMBEDDED_WHEEL = {
     ("linux", "x86_64"): {
-        "file": "eltdx-3.3.5-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
-        "size": 2534935,
-        "sha256": "108bdf709d981339627f36b444725b18aba447a28a872440304639fa2da97731",
+        "file": "eltdx-3.3.7-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "size": 2715726,
+        "sha256": "0f3f2f5e33833c4ba6313cacd4a962d968ab28a88d76ea6ab7a1bee04bbb08c0",
     },
 }
 
@@ -57,43 +57,43 @@ EMBEDDED_WHEEL = {
 # 容器里大概率没有外网, 所以这只是"换机器时不用重新打包"的便利, 不是主路径。
 REMOTE_WHEELS = {
     ("linux", "aarch64"): {
-        "file": "eltdx-3.3.5-cp310-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
-        "size": 2515056,
-        "sha256": "4e49201fec19bf3792f23af3347deebbcd47e9a95d92d98ee4c57dd53888ac21",
+        "file": "eltdx-3.3.7-cp310-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+        "size": 2693628,
+        "sha256": "733f203fd165ab32a9e465c38c243b8afc574d1ec341f3af1ce86cb6a79d471d",
         "url": (
-            "https://files.pythonhosted.org/packages/8f/34/"
-            "bc6e883e04c1cca3658bd98821e8a5ed69370095cf5c8460ff02c0191434/"
-            "eltdx-3.3.5-cp310-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl"
+            "https://files.pythonhosted.org/packages/c3/b0/"
+            "2776ee306285852c328fec6e07efcecd97ba3e5b28196cd2383fbed390bc/"
+            "eltdx-3.3.7-cp310-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl"
         ),
     },
     ("darwin", "x86_64"): {
-        "file": "eltdx-3.3.5-cp310-abi3-macosx_10_12_x86_64.whl",
-        "size": 2442336,
-        "sha256": "94889b3f12c7f2d14d55f014a07cdd536bfd780bfbc53a042f5d5726370b3e10",
+        "file": "eltdx-3.3.7-cp310-abi3-macosx_10_12_x86_64.whl",
+        "size": 2620279,
+        "sha256": "c43a650cddf845671b6aa3f7507ab156717274ba04cac10b1d9c2588e488a981",
         "url": (
-            "https://files.pythonhosted.org/packages/cf/70/"
-            "362e0d2fe98cb36ce222a5ba4dd9a6a4e1b919557bfd73c766552d14994b/"
-            "eltdx-3.3.5-cp310-abi3-macosx_10_12_x86_64.whl"
+            "https://files.pythonhosted.org/packages/f5/95/"
+            "9b915f36e001ce1076e068df3944a618d4b6e33838ea9e7e9f10eda48936/"
+            "eltdx-3.3.7-cp310-abi3-macosx_10_12_x86_64.whl"
         ),
     },
     ("darwin", "arm64"): {
-        "file": "eltdx-3.3.5-cp310-abi3-macosx_11_0_arm64.whl",
-        "size": 2413393,
-        "sha256": "71d579e56c0736d71e947f0ceb2649e0ec9d2f070fa9c0440593d0686285c1c5",
+        "file": "eltdx-3.3.7-cp310-abi3-macosx_11_0_arm64.whl",
+        "size": 2592371,
+        "sha256": "90a94e8495cc71395759f062b7638146fd431270f3be7b97c872aa1b43d57727",
         "url": (
-            "https://files.pythonhosted.org/packages/c2/d5/"
-            "5c4d81b6d6383c7c901ca9ad97f59e6eca846e35df732be3f20842e48b5d/"
-            "eltdx-3.3.5-cp310-abi3-macosx_11_0_arm64.whl"
+            "https://files.pythonhosted.org/packages/64/e2/"
+            "2e6616ecfc408e7442f3ad2bde675d7777ff06b96d49a9bceea7d7105e69/"
+            "eltdx-3.3.7-cp310-abi3-macosx_11_0_arm64.whl"
         ),
     },
     ("win32", "amd64"): {
-        "file": "eltdx-3.3.5-cp310-abi3-win_amd64.whl",
-        "size": 2350979,
-        "sha256": "78e73a22fd6a369e2945f42406687e2b7a43b0bb651f039d79b5193554fe3d57",
+        "file": "eltdx-3.3.7-cp310-abi3-win_amd64.whl",
+        "size": 2531329,
+        "sha256": "63f8c6e508c019e57e74c4e8b8c58d8e9f5eda292744e72f344c22515200820c",
         "url": (
-            "https://files.pythonhosted.org/packages/67/fc/"
-            "5becadd33a7df7df184fc4c877a7a8001added0074941549052fe38e19fc/"
-            "eltdx-3.3.5-cp310-abi3-win_amd64.whl"
+            "https://files.pythonhosted.org/packages/6b/2b/"
+            "8b37669408ca190c4a7f81329edc62781f5c9a7dc1b02f38cd06e6b79f31/"
+            "eltdx-3.3.7-cp310-abi3-win_amd64.whl"
         ),
     },
 }

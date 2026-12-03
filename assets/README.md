@@ -1,6 +1,6 @@
 # assets/
 
-`eltdx-3.3.5.wheel.b64.txt` —— 插件自举用的内嵌 wheel（base64 文本）。
+`eltdx-3.3.7.wheel.b64.txt` —— 插件自举用的内嵌 wheel（base64 文本）。
 
 ## 为什么需要它
 
@@ -25,7 +25,7 @@ python3 tools/make_assets.py x.whl      # 或用本地已有的 wheel
 
 | 项 | 值 |
 | --- | --- |
-| wheel | `eltdx-3.3.5-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl` |
+| wheel | `eltdx-3.3.7-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl` |
 | size | 2534935 bytes |
 | sha256 | `108bdf709d981339627f36b444725b18aba447a28a872440304639fa2da97731` |
 | base64 折行 | 每行 200 字符，共 16900 行 / 3396816 bytes |
